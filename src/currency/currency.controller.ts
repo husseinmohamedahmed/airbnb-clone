@@ -14,10 +14,12 @@ import { CurrencyResponseDto } from './dtos/currency-response.dto';
 import { FindAllCurrenciesDto } from './dtos/find-all-currencies.dto';
 import { PaginatedResult } from '../common/data-access/base-repository';
 import { UpdateCurrencyDto } from './dtos/update-currency.dto';
-
+import { Authorize } from '../auth/decorators/authorize.decorator';
+import { ROLES } from '../common/constants/roles.constant';
 @Controller('currency')
 export class CurrencyController {
   constructor(private readonly currencySerivce: CurrencyService) {}
+  @Authorize(ROLES.ADMIN)
   @Post()
   async createCurrency(
     @Body() body: CreateCurrencyDto,
@@ -30,6 +32,8 @@ export class CurrencyController {
   ): Promise<PaginatedResult<CurrencyResponseDto>> {
     return this.currencySerivce.findAllCurrencies(query);
   }
+
+  @Authorize(ROLES.ADMIN)
   @Patch(':id')
   async updateCurrency(
     @Param('id') id: string,
@@ -41,6 +45,8 @@ export class CurrencyController {
   async findCurrencyById(@Param('id') id: string) {
     return this.currencySerivce.findCurrencyById(id);
   }
+
+  @Authorize(ROLES.ADMIN)
   @Delete(':id')
   async softDeleteCurrency(@Param('id') id: string): Promise<void> {
     return this.currencySerivce.softDeleteCurrency(id);

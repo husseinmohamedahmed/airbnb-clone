@@ -15,6 +15,7 @@ import { LoginAsAdminUsecase } from './use-cases/login-as-admin.usecase';
 import { LoginAsUserUsecase } from './use-cases/login-as-user.usecase';
 import { LoginUsecase } from './use-cases/login.usecase';
 import { SystemAdminsModule } from '../system-admins/system-admins.module';
+import { AuthGuard } from './guards/auth_guard.guard';
 @Module({
   imports: [
     UsersModule,
@@ -42,6 +43,9 @@ import { SystemAdminsModule } from '../system-admins/system-admins.module';
     GenerateTokenUsecase,
     RefreshTokenUsecase,
     RefreshTokenRepository,
+    AuthGuard
   ],
+  exports:[AuthGuard,JwtModule]
+  
 })
 export class AuthModule {}

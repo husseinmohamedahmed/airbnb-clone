@@ -1,4 +1,4 @@
-import {ArgumentsHost, ExceptionFilter} from "@nestjs/common";
+import {ArgumentsHost, ExceptionFilter, HttpException} from "@nestjs/common";
 import {Catch} from "@nestjs/common";
 import {Response} from "express";
 import {BaseCustomException} from "../custom-exceptions/base-custom.exception";
@@ -21,6 +21,9 @@ export class CustomExceptionFilter implements ExceptionFilter{
           return response.status(400).json({
               errors:formattedErrors
           })
+        }
+        else if (exception instanceof HttpException) {
+          return response.status(exception.getStatus()).json(exception.getResponse());
         }
 
         //unknown exception
